@@ -25,7 +25,6 @@
 package canisius.jim.hardwareparts;
 
 import canisius.jim.connections.UsbMidiConnection;
-import canisius.jim.ruppet.Ruppet;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -33,8 +32,8 @@ import javax.sound.midi.*;
 import java.util.*;
 import java.util.stream.IntStream;
 
-import static canisius.jim.ruppet.Ruppet.MAX_VELOCITY;
-import static canisius.jim.ruppet.Ruppet.MIN_VELOCITY;
+import static canisius.jim.ruppet.MidiConstants.MAX_VELOCITY;
+import static canisius.jim.ruppet.MidiConstants.MIN_VELOCITY;
 import static javax.sound.midi.ShortMessage.NOTE_ON;
 
 /**

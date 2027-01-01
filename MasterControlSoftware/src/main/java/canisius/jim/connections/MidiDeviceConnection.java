@@ -38,7 +38,7 @@ import java.util.Optional;
  * @param <T> the type of {@link MidiDevice}.
  * @author Jon Mrowczynski
  */
-abstract class MidiDeviceConnection<T extends MidiDevice> {
+abstract sealed class MidiDeviceConnection<T extends MidiDevice> permits SequencerConnection, UsbMidiConnection {
 	
 	/**
 	 * The {@link MidiDevice} that has been connected.

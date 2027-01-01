@@ -24,7 +24,7 @@
 
 package canisius.jim.hardwareparts;
 
-import canisius.jim.ruppet.Ruppet;
+import canisius.jim.ruppet.MidiConstants;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 
@@ -35,5 +35,5 @@ class LightsTest extends HardwarePartTest {
 	
 	@BeforeAll static void init() { default_neutral = HardwarePart.MIN_BOUND; }
 	
-	@BeforeEach void setUp() { hardwarePart = new Lights(Ruppet.LIGHTS_MIDI_NOTE); }
+	@BeforeEach void setUp() { hardwarePart = new Lights(MidiConstants.LIGHTS.getMidiNote()); }
 }

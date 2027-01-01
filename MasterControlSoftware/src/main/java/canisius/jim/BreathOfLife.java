@@ -25,6 +25,7 @@
 package canisius.jim;
 
 import canisius.jim.ruppet.Ruppet;
+import canisius.jim.ruppet.RuppetController;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
@@ -37,7 +38,10 @@ import org.jetbrains.annotations.NotNull;
  */
 public final class BreathOfLife extends Application {
 	@Override public void start(final @NotNull Stage primaryStage) {
-		try { new Ruppet().live(); }
+		try {
+			final var ruppet = new Ruppet();
+			new RuppetController(ruppet).live();
+		}
 		catch (final Exception e) { e.printStackTrace(); }
 	}
 }

@@ -25,7 +25,6 @@
 package canisius.jim.controllers;
 
 import canisius.jim.connections.UsbMidiConnection;
-import canisius.jim.ruppet.Ruppet;
 import javafx.application.Application;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -42,8 +41,7 @@ import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 
-import static canisius.jim.ruppet.Ruppet.MAX_VELOCITY;
-import static canisius.jim.ruppet.Ruppet.MIN_VELOCITY;
+import static canisius.jim.ruppet.MidiConstants.*;
 
 /**
  * This class provides a GUI with {@code Control}s that assists with the interconnectivity testing and debugging of any
@@ -150,7 +148,7 @@ public class ManualController extends Application {
 		return messages;
 	}
 	
-	public void handleSelectEyebrows() { handleSelection(true, Ruppet.EYEBROW_MIDI_NOTE); }
+	public void handleSelectEyebrows() { handleSelection(true, EYEBROW.getMidiNote()); }
 	
 	private void handleSelection(final boolean disableLightButtons, final byte... notes) {
 		lightsOnButton.setDisable(disableLightButtons);
@@ -160,23 +158,23 @@ public class ManualController extends Application {
 		System.arraycopy(notes, 0, midiNotes, 0, midiNotes.length);
 	}
 	
-	public void handleSelectLeftLipCorners() { handleSelection(true, Ruppet.LEFT_LIP_CORNER_MIDI_NOTE); }
+	public void handleSelectLeftLipCorners() { handleSelection(true, LEFT_LIP_CORNER.getMidiNote()); }
 	
-	public void handleSelectRightLipCorners() { handleSelection(true, Ruppet.RIGHT_LIP_CORNER_MIDI_NOTE); }
+	public void handleSelectRightLipCorners() { handleSelection(true, RIGHT_LIP_CORNER.getMidiNote()); }
 	
-	public void handleSelectLowerJaw() { handleSelection(true, Ruppet.LOWER_JAW_MIDI_NOTE); }
+	public void handleSelectLowerJaw() { handleSelection(true, LOWER_JAW.getMidiNote()); }
 	
-	public void handleSelectEyelids() { handleSelection(true, Ruppet.EYEBROW_MIDI_NOTE); }
+	public void handleSelectEyelids() { handleSelection(true, EYEBROW.getMidiNote()); }
 	
-	public void handleSelectLights() { handleSelection(false, Ruppet.LIGHTS_MIDI_NOTE); }
+	public void handleSelectLights() { handleSelection(false, LIGHTS.getMidiNote()); }
 	
 	public void handleSelectLipCorners() {
-		handleSelection(true, Ruppet.LEFT_LIP_CORNER_MIDI_NOTE, Ruppet.RIGHT_LIP_CORNER_MIDI_NOTE);
+		handleSelection(true, LEFT_LIP_CORNER.getMidiNote(), RIGHT_LIP_CORNER.getMidiNote());
 	}
 	
 	public void handleLightsOn() {
 		try {
-			final var msg = new ShortMessage(ShortMessage.NOTE_ON, 0, Ruppet.LIGHTS_MIDI_NOTE, MAX_VELOCITY);
+			final var msg = new ShortMessage(ShortMessage.NOTE_ON, 0, LIGHTS.getMidiNote(), MAX_VELOCITY);
 			usbMidiConnection.send(msg);
 		}
 		catch (final InvalidMidiDataException e) { throw new RuntimeException(e); }
@@ -184,7 +182,7 @@ public class ManualController extends Application {
 	
 	public void handleLightsOff() {
 		try {
-			final var msg = new ShortMessage(ShortMessage.NOTE_ON, 0, Ruppet.LIGHTS_MIDI_NOTE, MIN_VELOCITY);
+			final var msg = new ShortMessage(ShortMessage.NOTE_ON, 0, LIGHTS.getMidiNote(), MIN_VELOCITY);
 			usbMidiConnection.send(msg);
 		}
 		catch (final InvalidMidiDataException e) { throw new RuntimeException(e); }

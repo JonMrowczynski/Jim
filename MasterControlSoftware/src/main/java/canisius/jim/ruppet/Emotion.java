@@ -112,7 +112,8 @@ public final class Emotion {
 					                                       Track.class.getSimpleName()));
 			return;
 		}
-		states.stream().map(ShortMessage.class::cast).filter(msg -> msg.getData1() != Ruppet.LOWER_JAW_MIDI_NOTE)
+		states.stream().map(ShortMessage.class::cast)
+				.filter(msg -> msg.getData1() != MidiConstants.LOWER_JAW.getMidiNote())
 				.forEach(msg -> track.add(new MidiEvent(msg, tick)));
 	}
 	
