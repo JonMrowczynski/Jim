@@ -21,12 +21,12 @@ dependencies {
     compileOnly(jetbrainsAnnotation)
     testCompileOnly(jetbrainsAnnotation)
 
-    testImplementation(platform("org.junit:junit-bom:6.0.3"))
+    testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
-jacoco.toolVersion = "0.8.14"
+jacoco.toolVersion = "0.8.16"
 
 tasks.test {
     useJUnitPlatform()
